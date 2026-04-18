@@ -1,0 +1,44 @@
+﻿@page "/primos"
+@rendermode InteractiveServer
+
+<h1>Números primos</h1>
+<div class="mb-3 row">
+    <label class="col-sm-3 col-form-label">Número entero positivo</label>
+
+    <div class="col-sm-9">
+        <input type="number" class="form-control" @bind="limite" />
+    </div>
+</div>
+<button class="btn btn-primary mb-4" @onclick="GenerarPrimos">
+    Generar primos
+</button>
+<h2>Lista de números primos</h2>
+@for (int i = 0; i < primos.Count; i++)
+{
+    <div class="form-control mb-2">
+        @primos[i]
+    </div>
+}
+@code {
+    private int limite;
+    private List<int> primos = new List<int>();
+    private void GenerarPrimos()
+    {
+        primos.Clear();
+        for (int numero = 2; numero <= limite; numero++)
+        {
+            bool esPrimo = true;
+            for (int divisor = 2; divisor < numero; divisor++)
+            {
+                if (numero % divisor == 0)
+                {
+                    esPrimo = false;
+                }
+            }
+            if (esPrimo == true)
+            {
+                primos.Add(numero);
+            }
+        }
+    }
+}
